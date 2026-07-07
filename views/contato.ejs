@@ -1,0 +1,50 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="conteudo">
+  <section class="pagina-cabecalho">
+    <h2 class="secao__titulo">Fale com a Ecosol</h2>
+    <p>Quer participar da feira ou tirar uma dúvida? Envie sua mensagem.</p>
+  </section>
+
+  <!-- RENDERIZAÇÃO CONDICIONAL: mostra confirmação após o POST, senão o formulário -->
+  <% if (enviado) { %>
+    <div class="alerta alerta--sucesso">
+      <h3>Mensagem recebida, <%= dados.nome %>! ✅</h3>
+      <p>Obrigado pelo contato. Responderemos no e-mail <strong><%= dados.email %></strong>.</p>
+      <div class="resumo">
+        <p><strong>Assunto:</strong> <%= dados.assunto %></p>
+        <p><strong>Mensagem:</strong> <%= dados.mensagem %></p>
+      </div>
+      <a href="/contato" class="botao botao--secundario">Enviar outra mensagem</a>
+    </div>
+  <% } else { %>
+    <form action="/contato" method="POST" class="form-contato">
+      <div class="campo">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" required />
+      </div>
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <div class="campo">
+        <label for="assunto">Assunto</label>
+        <select id="assunto" name="assunto" required>
+          <option value="">Selecione...</option>
+          <option value="Quero ser produtor">Quero ser produtor</option>
+          <option value="Dúvida sobre a feira">Dúvida sobre a feira</option>
+          <option value="Parceria">Parceria</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="botao botao--primario">Enviar mensagem</button>
+    </form>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

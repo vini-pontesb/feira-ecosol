@@ -1,0 +1,22 @@
+{
+  "name": "ecosol-feira",
+  "version": "1.0.0",
+  "description": "Plataforma Ecosol - catálogo e gestão de uma Feira de Economia Solidária. Trabalho de Desenvolvimento Web (IFRJ).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "economia-solidaria",
+    "express",
+    "ejs",
+    "feira"
+  ],
+  "author": "Aluno(a) IFRJ",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  }
+}

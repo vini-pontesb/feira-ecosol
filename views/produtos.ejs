@@ -1,0 +1,101 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="conteudo">
+  <section class="pagina-cabecalho">
+    <h2 class="secao__titulo">Gestão de produtos da feira</h2>
+    <p>
+      Cadastre, edite, remova e filtre os produtos vendidos na feira. Os dados
+      são renderizados a partir de um JSON armazenado no
+      <code>localStorage</code> do navegador — nada é perdido ao atualizar a página.
+    </p>
+  </section>
+
+  <!-- FORMULÁRIO de cadastro/edição -->
+  <section class="painel">
+    <h3 class="painel__titulo" id="form-titulo">Novo produto</h3>
+    <form id="form-produto" class="form-produto" autocomplete="off">
+      <input type="hidden" id="produto-id" value="" />
+
+      <div class="campo">
+        <label for="nome">Produto</label>
+        <input type="text" id="nome" name="nome" required placeholder="Ex.: Alface crespa" />
+      </div>
+
+      <div class="campo">
+        <label for="produtor">Produtor</label>
+        <input type="text" id="produtor" name="produtor" required placeholder="Ex.: Sítio Raízes da Terra" />
+      </div>
+
+      <div class="campo">
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria" required>
+          <option value="">Selecione...</option>
+          <option value="Hortaliças">Hortaliças</option>
+          <option value="Frutas">Frutas</option>
+          <option value="Mel e Derivados">Mel e Derivados</option>
+          <option value="Panificação">Panificação</option>
+          <option value="Artesanato">Artesanato</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="preco">Preço (R$)</label>
+        <input type="number" id="preco" name="preco" step="0.01" min="0" required placeholder="0,00" />
+      </div>
+
+      <div class="campo">
+        <label for="estoque">Estoque</label>
+        <input type="number" id="estoque" name="estoque" min="0" required placeholder="0" />
+      </div>
+
+      <div class="campo campo--organico">
+        <label for="organico">Orgânico?</label>
+        <input type="checkbox" id="organico" name="organico" />
+      </div>
+
+      <div class="form-produto__acoes">
+        <button type="submit" class="botao botao--primario" id="btn-salvar">Adicionar produto</button>
+        <button type="button" class="botao botao--secundario" id="btn-cancelar" hidden>Cancelar edição</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- BUSCA TEXTUAL -->
+  <section class="painel">
+    <div class="tabela-ferramentas">
+      <div class="campo campo--busca">
+        <label for="busca">Buscar produto</label>
+        <input type="search" id="busca" placeholder="Filtrar por nome, produtor ou categoria..." />
+      </div>
+      <button type="button" class="botao botao--perigo" id="btn-limpar-tudo">Limpar todos</button>
+    </div>
+
+    <!-- TABELA renderizada a partir do JSON no localStorage -->
+    <div class="tabela-wrapper">
+      <table class="tabela" id="tabela-produtos">
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Produtor</th>
+            <th>Categoria</th>
+            <th>Preço</th>
+            <th>Estoque</th>
+            <th>Orgânico</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-corpo">
+          <!-- Linhas inseridas via JavaScript (public/js/main.js) -->
+        </tbody>
+      </table>
+
+      <!-- Mensagem condicional exibida via JS quando não há resultados -->
+      <p class="aviso" id="tabela-vazia" hidden>Nenhum produto encontrado.</p>
+    </div>
+
+    <p class="tabela-contador" id="contador">0 produto(s)</p>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

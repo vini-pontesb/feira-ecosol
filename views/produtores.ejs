@@ -1,0 +1,58 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="conteudo">
+  <section class="pagina-cabecalho">
+    <h2 class="secao__titulo">Nossos produtores</h2>
+    <p>Conheça os grupos e cooperativas que fazem parte da feira.</p>
+  </section>
+
+  <!-- Filtro por categoria (links com querystring) -->
+  <nav class="filtros" aria-label="Filtrar por categoria">
+    <a href="/produtores?categoria=todas"
+       class="filtro <%= categoriaSelecionada === 'todas' ? 'filtro--ativo' : '' %>">Todas</a>
+    <% categorias.forEach(function (cat) { %>
+      <a href="/produtores?categoria=<%= encodeURIComponent(cat) %>"
+         class="filtro <%= categoriaSelecionada === cat ? 'filtro--ativo' : '' %>"><%= cat %></a>
+    <% }); %>
+  </nav>
+
+  <!-- Lista de produtores com RENDERIZAÇÃO CONDICIONAL de estados -->
+  <% if (produtores.length === 0) { %>
+    <p class="aviso">Nenhum produtor encontrado para esta categoria.</p>
+  <% } else { %>
+    <div class="cards">
+      <% produtores.forEach(function (p) { %>
+        <article class="card" data-categoria="<%= p.categoria %>">
+          <img src="<%= p.imagem %>" alt="Foto do produtor <%= p.nome %>" class="card__imagem" />
+          <div class="card__corpo">
+            <h3 class="card__titulo"><%= p.nome %></h3>
+            <p class="card__meta"><%= p.responsavel %> · <%= p.cidade %></p>
+
+            <div class="card__selos">
+              <% if (p.organico) { %>
+                <span class="selo selo--organico">Orgânico</span>
+              <% } %>
+              <% if (p.destaque) { %>
+                <span class="selo selo--destaque">Destaque</span>
+              <% } %>
+            </div>
+
+            <p class="card__texto"><%= p.descricao %></p>
+
+            <!-- Estoque: condicional de 3 estados -->
+            <% if (p.produtosDisponiveis > 5) { %>
+              <p class="estoque estoque--ok"><%= p.produtosDisponiveis %> produtos disponíveis</p>
+            <% } else if (p.produtosDisponiveis > 0) { %>
+              <p class="estoque estoque--baixo">Últimas unidades (<%= p.produtosDisponiveis %>)</p>
+            <% } else { %>
+              <p class="estoque estoque--zerado">Sem produtos no momento</p>
+            <% } %>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

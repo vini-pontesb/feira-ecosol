@@ -1,0 +1,21 @@
+<header class="topo">
+  <div class="topo__marca">
+    <img src="/img/logo.svg" alt="Logotipo da Ecosol" class="topo__logo" width="48" height="48" />
+    <div>
+      <h1 class="topo__titulo">Ecosol</h1>
+      <p class="topo__slogan">Feira de Economia Solidária</p>
+    </div>
+  </div>
+
+  <!-- Menu de navegação com LINKS internos.
+       A classe "ativo" é aplicada por renderização condicional (rotaAtual). -->
+  <nav class="menu" aria-label="Navegação principal">
+    <ul class="menu__lista">
+      <li><a href="/" class="menu__link <%= rotaAtual === '/' ? 'ativo' : '' %>">Início</a></li>
+      <li><a href="/produtores" class="menu__link <%= rotaAtual === '/produtores' ? 'ativo' : '' %>">Produtores</a></li>
+      <li><a href="/produtos" class="menu__link <%= rotaAtual === '/produtos' ? 'ativo' : '' %>">Produtos</a></li>
+      <li><a href="/sobre" class="menu__link <%= rotaAtual === '/sobre' ? 'ativo' : '' %>">Sobre</a></li>
+      <li><a href="/contato" class="menu__link <%= rotaAtual === '/contato' ? 'ativo' : '' %>">Contato</a></li>
+    </ul>
+  </nav>
+</header>

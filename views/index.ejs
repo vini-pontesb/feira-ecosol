@@ -1,0 +1,69 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="conteudo">
+  <!-- Seção hero com imagem -->
+  <section class="hero">
+    <div class="hero__texto">
+      <h2 class="hero__titulo">Comprar de quem produz. Fortalecer quem coopera.</h2>
+      <p class="hero__descricao">
+        A Ecosol reúne cooperativas, associações e grupos de produção da
+        economia solidária em um só lugar. Conheça os produtores, explore o
+        catálogo e apoie o comércio justo.
+      </p>
+      <div class="hero__acoes">
+        <a href="/produtores" class="botao botao--primario">Ver produtores</a>
+        <a href="/produtos" class="botao botao--secundario">Gerenciar produtos</a>
+      </div>
+    </div>
+    <img src="/img/hero-feira.svg" alt="Ilustração de uma feira solidária" class="hero__imagem" />
+  </section>
+
+  <!-- Indicadores (números da plataforma) -->
+  <section class="indicadores">
+    <div class="indicador">
+      <strong class="indicador__numero"><%= totalProdutores %></strong>
+      <span class="indicador__rotulo">Produtores cadastrados</span>
+    </div>
+    <div class="indicador">
+      <strong class="indicador__numero">100%</strong>
+      <span class="indicador__rotulo">Comércio justo</span>
+    </div>
+    <div class="indicador">
+      <strong class="indicador__numero">4</strong>
+      <span class="indicador__rotulo">Cidades atendidas</span>
+    </div>
+  </section>
+
+  <!-- Produtores em destaque: RENDERIZAÇÃO CONDICIONAL -->
+  <section class="destaques">
+    <h2 class="secao__titulo">Produtores em destaque</h2>
+
+    <% if (destaques.length > 0) { %>
+      <div class="cards">
+        <% destaques.forEach(function (p) { %>
+          <article class="card">
+            <img src="<%= p.imagem %>" alt="Foto do produtor <%= p.nome %>" class="card__imagem" />
+            <div class="card__corpo">
+              <h3 class="card__titulo"><%= p.nome %></h3>
+              <!-- Selo condicional de orgânico -->
+              <% if (p.organico) { %>
+                <span class="selo selo--organico">Orgânico</span>
+              <% } else { %>
+                <span class="selo selo--comum">Convencional</span>
+              <% } %>
+              <p class="card__texto"><%= p.descricao %></p>
+              <a href="/produtores?categoria=<%= encodeURIComponent(p.categoria) %>" class="card__link">
+                Ver categoria: <%= p.categoria %>
+              </a>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <p class="aviso">Nenhum produtor em destaque no momento.</p>
+    <% } %>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

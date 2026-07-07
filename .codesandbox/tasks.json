@@ -1,0 +1,14 @@
+{
+  "$schema": "https://codesandbox.io/schemas/tasks.json",
+  "setupTasks": [
+    { "name": "Instalar dependências", "command": "npm install" }
+  ],
+  "tasks": {
+    "start": {
+      "name": "Iniciar servidor Ecosol",
+      "command": "npm start",
+      "runAtStart": true,
+      "preview": { "port": 3000 }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="conteudo">
+  <section class="pagina-cabecalho">
+    <h2 class="secao__titulo">O que é economia solidária?</h2>
+  </section>
+
+  <article class="texto-longo">
+    <p>
+      A <strong>economia solidária</strong> é um jeito diferente de produzir,
+      vender, comprar e trocar. Em vez de colocar o lucro acima de tudo, ela
+      coloca as pessoas no centro: os trabalhadores são donos do próprio
+      empreendimento e as decisões são tomadas de forma coletiva.
+    </p>
+    <p>
+      A plataforma <strong>Ecosol</strong> nasceu para resolver um problema real:
+      pequenos produtores e cooperativas têm dificuldade de divulgar o que fazem
+      e de organizar seu catálogo de produtos. Aqui, cada grupo ganha
+      visibilidade e uma ferramenta simples para gerenciar os itens que vende na feira.
+    </p>
+
+    <figure class="figura">
+      <img src="/img/sobre-maos.svg" alt="Mãos unidas representando cooperação" class="figura__imagem" />
+      <figcaption class="figura__legenda">Cooperação no lugar da competição.</figcaption>
+    </figure>
+
+    <h3 class="secao__subtitulo">Princípios que nos guiam</h3>
+
+    <!-- TABELA de princípios -->
+    <table class="tabela tabela--principios">
+      <thead>
+        <tr>
+          <th>Princípio</th>
+          <th>O que significa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% principios.forEach(function (item, indice) { %>
+          <tr class="<%= indice % 2 === 0 ? 'linha-par' : 'linha-impar' %>">
+            <td><%= item.nome %></td>
+            <td><%= item.texto %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+
+    <blockquote class="citacao">
+      "A economia solidária é a economia da vida, não a economia do lucro."
+    </blockquote>
+  </article>
+</main>
+
+<%- include('partials/footer') %>
